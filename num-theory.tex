@@ -1,0 +1,291 @@
+\documentclass[11pt]{article}
+
+% ---------- Layout ----------
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+
+% ---------- Math ----------
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+
+% ---------- Links ----------
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Lists ----------
+\usepackage{enumitem}
+
+% ---------- Numbering ----------
+\numberwithin{equation}{section}
+
+% ---------- Theorem environments ----------
+% All results share ONE counter
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{axiom}[theorem]{Axiom}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{note}[theorem]{Note}
+
+% ---------- Common Number Theory macros ----------
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+
+\newcommand{\modulo}[1]{\ (\mathrm{mod}\ #1)}
+\newcommand{\dd}{\,\mathrm{d}}
+
+% ---------- Title ----------
+\title{Number Theory Review \\ \large Preparation for Codes and Cryptography \\ \large Summary of Math 4400; Numbers, Groups, and Cryptography - Gordan Savin  }
+\author{Brian O'Neal}
+\date{January 5, 2026}
+
+\begin{document}
+\maketitle
+\section{Fundamental Theorem of Arithmetic, Prime Factorization, and Efficiency of the Euclidean Algorithm}
+\begin{theorem}[Bezout's Identity]\label{thm:fta}
+    If $a,b$ are two positive integers, then $\exists x,y\in\Z$ s.t. $ax+by=\gcd(a,b)$.
+\end{theorem}
+\begin{theorem}
+    If $x_0,y_0$ is a solution of $ax+by=d$ where $d=\gcd(a,b)$, then every solution of this equation is of the form :
+    $x=x_0+k\frac{b}{d}$ , $y=y_0+k\frac{a}{d}$ with $k\in\Z$.
+\end{theorem}
+\begin{theorem}[Fundamental Theorem of Arithmetic]
+    Every positive integer can be uniquely, up to an ordering of factors, factored as a product of primes. 
+\end{theorem}
+\begin{theorem}
+    Let $p$ be a prime, and $a,b$ be two integers s.t. $p\mid ab$. Then, $p\mid a$ or $p\mid b$.
+\end{theorem}
+\begin{proposition}
+Let $a$ and $b$ be two positive integers s.t. $a\geq b$. The Euclidean Algorithm for $(a,b,)$ terminates in a number of steps NOT GREATER than $5x$ number of digits of b.
+\end{proposition}
+\section{Groups, Congruence Classes, Euler's Totient, Theorem of Lagrange, FLT,CRT}
+\begin{definition}
+The set $G$ is a \textbf{group} if the binary operation $\cdot$ satisfies the following axioms: \begin{itemize}
+    \item \textbf{Associativity} : For any three elements $a,b,c\in G$,
+    \[a\cdot (b\cdot c)=(a\cdot b)\cdot c\]
+    \item \textbf{Existence of Identity} : $\exists e\in G$, called \textbf{identity}, s.t. $\forall a\in G$ \[a\cdot e=e\cdot a=a\].
+    \item \textbf{Existence of Inverse}: $\forall a\in G, \exists b$ called an \textbf{inverse} of $a$, s.t. \[a\cdot b=b\cdot a=e\] Note : the inverse of $a$ is often denoted as $a^{-1}$.
+\end{itemize}
+\end{definition}
+\begin{proposition}
+    Let $G$ be a group and $a,x,y$ be be 3 elements of $G$. If \[a\cdot x=a\cdot y \text{, then }x=y\]
+\end{proposition}
+\begin{definition}
+    A non-empty \textbf{subset} $H$ of group $G$ is a subgroup of $G$ if the following axioms hold :
+    \begin{itemize}
+        \item The product of any two elements in $H$ is contained in $H$.
+        \item The inverse of any element in $H$ is also contained in $H$.
+    \end{itemize}
+\end{definition}
+\begin{proposition}
+    A positive integer $m$ is divisible by 9 if any only if the sum of the digits of $m$, in base 10, is divisible by 9. 
+\end{proposition}
+\begin{proposition}
+    Assume that a ten digit number $y_1,..,y_{10}$ is obtained by entering a ten digit ISBN number $x_1,...,x_{10}$ so that either one digit was entered incorrectly or two digits were switched. Then \[y_{10}\not\equiv\sum_{i=1}^{9}iy_i(mod \text{ }11).\]
+\end{proposition}
+\begin{proposition}
+    Let $p$ be a prime .Then $(\Z/p\Z)^x=\{1,2,3,...,p-1\}$ is a group for modular multiplication.
+\end{proposition}
+\textbf{Properties of Congruence Classes}\begin{enumerate}
+    \item Reflexive - $x\equiv x\modulo{n}\text{ }\forall x$
+    \item Symmetric - If $x\equiv y\modulo{n}$ then $y\equiv x\modulo{n}$
+    \item Transitive - If $x\equiv y\modulo{n}$ and $y\equiv z\modulo{n}$, then $x\equiv z\modulo{n}$
+\end{enumerate} 
+\textbf{Sets of Classes of Integers}\[(\Z/n\Z)=\{[0],[1],...,[n-1]\}\]
+\textbf{Proposition 9 Restated} Let $p$ be a prime. Then $(\Z/p\Z)^x=\{1,2,...,n-1\}$ is a group for modular multiplication. Modular Multiplication is: \begin{itemize}
+    \item Associative-inherited from integers. 
+    \item Has the class $[1]$ as an identity element $e$.
+    \item Every element $a$ s.t. $1\leq a\leq p-1$ has an inverse. That inverse is an integer $x$ s.t. $ax\equiv 1\modulo{p}$, bringing $a$ back to $[1]=e$
+    \item $\gcd(a,p)=1 \to ax+py=1$ has solution $(x,y)$. Use the Euclidean Algorithm. Once you find the multiplicative inverse $x$, you can solve the system of congruences.
+\end{itemize}
+\begin{theorem}[Theorem of Lagrange]
+    Let $G$ be a finite group. Then the order of any element $g\in G$ divides the order of $G$. In particular, if $|G|$ denotes the order of $G$, then $g^{|G|}=e$.
+\end{theorem}
+\begin{theorem}[Fermat's Little Theorem]\label{flt} Let $p$ be a prime, and $a$ an integer s.t. $p\nmid a$, then $a^{p-1}\equiv 1\modulo{p}$.
+\end{theorem}
+\begin{theorem}[Euler's Totient Function $\varphi$]
+If $a$ is relatively prime to $m$, then $a^{\varphi (m)}\equiv 1\modulo{m}$. Define $\varphi (n)=|(\Z/n\Z)^x|$. That is, the number of relatively prime positive integers to $p$ in the field modulo $p$.
+\end{theorem}
+\textbf{Properties of $\varphi$} : $\varphi$ is the number of classes of integers modulo $m$ relatively prime to $m$. 
+\begin{itemize}
+    \item If $m$ and $n$ are relatively prime, then $\varphi(mn)=\varphi (m)\varphi (n)$.
+    \item If $p$ is a prime, then $\varphi (p^n)=p^n-p^{n-1}=p^{n-1}(p-1)$.
+\end{itemize}
+\begin{theorem}[Chinese Remainder Theorem]
+    Let $m,n$ be two relatively prime integers. Then, for any two integers $a,b$, the system : \[x\equiv a\modulo m\] \[x\equiv b\modulo n\] has a unique solution modulo $mn$, or, a unique integer solution s.t. $0\leq x <m\cdot n$.
+\end{theorem}
+\section{Rings and Fields}
+\begin{definition}
+    \textbf{Ring} - A set $R$ with two binary operations $(+,\cdot)$ that satisfy \begin{enumerate}
+        \item The set $R$ is a group for addition, with unique identity element denoted by $e_+=0$. 
+        \item The addition operation is commutative (order of addition doesn't matter). 
+        \item The multiplication operator is associative (order of multiplication/placement of parentheses doesn't matter.)There exists an identity element of multiplication denoted as $e_\cdot=1$.
+        \item The two operations are related by the distributive law: \[a\cdot (b+c)=a\cdot b +a\cdot c\], \[(b+c)\cdot a= b\cdot a+c\cdot a\].
+    \end{enumerate}
+\end{definition}
+\begin{definition}
+    \textbf{Field} - A commutative ring $R$ where every element $a\in R\not=0$ has a multiplicative inverse $b$ s.t. $a\cdot b=e$. Examples:
+\begin{itemize}
+    \item $(\Z/p\Z)=\mathbb{F}_p$
+    \item $\Q$ 
+    \item $\R$
+    \item $\C$ 
+\end{itemize}
+\end{definition}
+\begin{proposition}
+    Fields have no zero divisors. That is, if: \[a\cdot b=0 \text{ and } a\not=0 \text{ then } b=0\]
+\end{proposition}
+\begin{proposition}[Frobenius Map]
+    Let $\F$ be a field of characteristic $p$. Then for any two elements $a$ and $b$ in $\F$ we have \[(a+b)^p=a^p+b^p.\]
+    \textbf{Proof} : \[(a+b)^p=a^p+\binom{p}{1}a^{p-1}\cdot b+\binom{p}{2}a^{p-2}\cdot b^2+...+\binom{p}{p-1}a\cdot b^{p-1}+b^p\] Note all $\binom{p}{k}$ coefficients are divisible by $p$, and thus are $\equiv 0\modulo p$, and disappear when raised to the $p^{th}$ power. Here, $\binom{p}{k}=\frac{p!}{k!(p-k)!}$
+    \begin{itemize}
+        \item $Fr(x)=x^p$
+        \item $Fr(ab)=Fr(a)\cdot Fr(b)$
+        \item $Fr(x+y)=Fr(x)+Fr(y)$
+    \end{itemize}
+\end{proposition}
+\begin{proposition}
+    Let $\F$ be a field of characteristic $p$. Let $x$ be an element in $\F$. Then $Fr(x)=x \iff x\in \F_p=\Z/p\Z$.
+\end{proposition}
+\begin{proposition}
+    Let $G$ be a finite group of order $n$. Let $k$ be a positive integer relatively prime to $n$. Recall that, by the \ref{thm:fta} $\exists u,v \text{ s.t. } ku+nv=1$, then \[x=a^u\] is the unique solution of the equation $x^k=a$, $\forall a\in G$. In particular, the map $x\twoheadrightarrow x^k$ from $G$ to $G$ is both one-to-one and onto. 
+\end{proposition}
+\begin{definition}[$n^{th}$ roots of 1]
+    Let $F$ be any field. An element $\zeta$ in $F$ is called an $n^{th}$ \textbf{root of 1} if $\zeta^n=1$. The set of all $n^{th}$ roots of 1 in $F$ is denoted by $\mu_n(F)$ or simply $\mu_n$. It is a subgroup of $F^\times$.
+\end{definition}
+\begin{definition}[Primitive Roots]
+    An $n^{th}$ root of $1$ of order $n$ is called a \textbf{primitive $n^{th}$ root} of one. Every root of 1 is primitive for some $n$. 
+\end{definition}
+\begin{proposition}
+    Let $m$ be a positive integer. Assume the equation \[x^n-1=0\] has $n$ different solutions in $\F$. Then $\varphi(n)$ of them are primitive $n^{th}$ roots of $1$, where $\varphi$ is the Euler Function. In particular $\mu_n$ is a cyclic group of order $n$.
+\end{proposition}
+\begin{definition}[Legendre's Symbol]
+    \[(\frac{n}{p})=\begin{cases} 1 &\text{if $n$ is a square $\modulo p$}\\ -1&\text{if $n$ is not a square $\modulo p$}
+\end{cases}\]
+\end{definition}
+\begin{definition}[Euler's Criterion]
+    The Legendre Symbol $(\frac{a}{p})$ can be computed using \[a^{(\frac{p-1}{2})}\equiv (\frac{a}{p})\modulo p\]
+\end{definition}
+\begin{proposition}[proof of Euler's Criterion]
+    Let $g$ be a primitive root $modulo\text{ } p$. Then $a$ is congruent to $g^I$ for some integer $I$, and \[a^{\frac{p-1}{2}}\equiv(g^I)^{(\frac{p-1}{2})}\equiv(g^{(\frac{p-1}{2})})^I\modulo p\] Since the order of $g$ is $p-1$, the order of $g^{(\frac{p-1}{2})}=-1$. Thus, \[a^{(\frac{p-1}{2})}\equiv (-1)^I\modulo p\] If $a$ is a square, then $I$ is even, and $(-1)^I=1$. If $a$ is not a square, then$I$ is odd and $(-1)^I=-1$.
+\end{proposition}
+\begin{proposition}
+    Let $p$ be an odd prime. Then $-1$ is a square modulo p$\iff p\equiv1\modulo 4$. $-1$ is not a square if $p\equiv3\modulo 4$.
+\end{proposition}
+\begin{proposition}
+    For any two $a,b\in (\Z/p\Z)^{\times}$, we have \[\frac{ab}{p}=\frac{a}{p}\cdot\frac{b}{p}\] The Legendre Symbol is multiplicative.
+\end{proposition}
+\begin{proposition}
+    Realize the fields $\F_{p^2}$ as the set of numbers $a+b\sqrt{d}$ where $a$ and $b$ are integers considered modulo $p$. Then $Fr(a+b\sqrt{d})=a-b\sqrt{d}$, or in terms of congruences, \[(a+b\sqrt{d})^p\equiv a-b\sqrt{d}\modulo p\]
+    *If $Fr(z)=z$, then $z\in \F_p$.
+\end{proposition}
+\begin{proposition}
+    Let $p$ be an odd prime, then:\begin{itemize}
+        \item $2$ \textbf{is} a square modulo $p$ if $p\equiv1,7\modulo 8$
+        \item 2 is \textbf{not} a square modulo $p$ if $p\equiv3,5\modulo 8$
+    \end{itemize}
+\end{proposition}
+\begin{theorem}[Quadratic Reciprocity]
+    Let $p$ and $q$ be two different odd primes, then: \[(\frac{p}{q})(\frac{q}{p})=-1^{(\frac{p-1}{2})\cdot (\frac{q-1}{2})}\] Restated : \[(\frac{p}{q})=(\frac{q}{p})\text{ if } p\equiv 1\modulo 4\] and \[(\frac{-p}{q})=(\frac{q}{p}) \text{ if } p\equiv 3\modulo 4.\]
+\end{theorem}
+\section{Pepin's Test/ Fermat Numbers/Mersenne Primes/Lucas-Lehmer Test}
+\begin{theorem}[Pepin's Test]
+    Let $n\geq 1$. The Fermat Number $F_n$ is prime \textbf{iff} $3^{(\frac{F_n-1}{2})}\equiv-1\modulo {F_n}$. Note : Can also use $7$ instead of $3$.
+\end{theorem}
+\begin{lemma}
+    Let $G$ be a group with identity $e$. Let $g$ be an element in $G$ s.t. $g^{2^{k-1}}\not=e$ and $g^{2^k}=e$. Then the order of $g$ is $2k$.
+\end{lemma}
+\begin{definition}[Fermat Number]
+    A Fermat Number has the form $F_n=2^{2^n}+1$.
+\end{definition}
+\begin{definition}[Mersenne Prime]
+    A Mersenne Prime has the form $M_l=2^l-1$.
+\end{definition}
+\begin{proposition}
+    The circle group $T(p)$ is a cyclic group of order $p+1$.
+\end{proposition}
+\begin{proposition}
+    Let $p$ be an odd prime. For every $\alpha$ in the circle group $T(p)$, \[\alpha^{(\frac{p+1}{2})}=\begin{cases} 1&\text{if $\alpha$ is a square in $T(p)$}\\ -1&\text{if $\alpha$ is \textbf{not} a square in $T(p)$}.
+        
+    \end{cases}\]
+\end{proposition}
+\begin{proposition}
+    Let $l$ be an odd prime. Then $\exists$ a prime divisor $p$ of the Mersenne number $M_l=2^l-1$ s.t. $(\frac{3}{p})=-1$. In particular, if $M_l$ is a prime, then $3$ is not square modulo $M_l$. 
+\end{proposition}
+\begin{lemma}
+    Assume that $M_l=2^l-1$ is a Mersenne Prime. Then $\alpha=2+\sqrt{3}$ is not a square of an element in $T(M_l)$.
+\end{lemma}
+\begin{theorem}
+    Let $l$ be an odd prime. Let $\alpha=2+\sqrt{3}$. Then, $M_l=2^l-1$ is a prime \textbf{iff} \[\alpha^{2^{l-1}}\equiv-1\modulo {M_l}\]
+\end{theorem}
+\begin{theorem}[Lucas-Lehmer Test]
+    Define recursively a sequence $S_n$ of integers by $S_1=4, S_{n+1}=S_n^2-2$. Let $l$ be an odd prime. Then $M_l=2^l-1$ is a prime \textbf{iff} \[S_{l-1}\equiv0\modulo{M_l}.\]
+\end{theorem}
+\begin{theorem}
+    Define a recursive sequence $u_n$ of integers by $u_1=3$, and $u_{n+1}=u_n^2-2$. If $l$ is a prime congruent to $3\modulo4$, then the Mersenne Number is prime \textbf{iff} \[u_{l-1}\equiv0\modulo{M_l}.\]
+\end{theorem}
+\section{Sums of Two Squares, Method of Descent, Gaussian Integers}
+\begin{lemma}
+    If $p\equiv1\modulo4\leftrightarrow p$ is the sum of two squares.
+\end{lemma}
+\begin{theorem}[Method of Descent]
+Method to prove previous lemma:
+    \begin{enumerate}
+        \item Pick $u\equiv x\modulo m$ and $v\equiv y\modulo m$ s.t. \[-\frac{m}{2}<u,v\leq\frac{m}{2}.\]
+        \item Put \[x_1=\frac{xu+yv}{m}\text{ and }y_1=\frac{xv-yu}{m}.\]
+        \item Write \[x_1^2+y_1^2=m_1p.\] If $m_1=1$, stop. Else, go to $(1)$.
+    \end{enumerate}
+\end{theorem}
+\begin{proposition}
+    Let $\alpha$ be a Gaussian Integer, then the following three statements are \textbf{equivalent}:
+    \begin{itemize}
+        \item $\alpha$ is invertible, that is, $\exists$ a Gaussian Integer $\beta$ s.t. $\alpha\cdot\beta =1$.
+        \item $N(\alpha)=1$ (Norm of $\alpha$)
+        \item $\alpha$ is $1,-1,i,\text{ or }-i$.
+    \end{itemize}
+\end{proposition}
+\begin{proposition}
+    Let $p$ be a prime s.t. $p\equiv 1\modulo 4$. Write $p$ as a sum of two squares, $p=a^2+b^2$. Then $\alpha=a+bi$ is an indecomposable Gaussian Integer.
+\end{proposition}
+\begin{theorem}
+    Every class of indecomposable Gaussian Integers contains one of the following: \begin{itemize}
+        \item $1+i$
+        \item A usual prime $p\equiv3\modulo4$
+        \item $a+bi$ or $a-bi$ where $a>b$ are two positive integers s.t. $a^2+b^2=p\equiv3\modulo 4$
+    \end{itemize}
+\end{theorem}
+\begin{corollary}
+Let $n$ be a positive integer. Factor $n$ into primes: $n=p_1^{n_1}+...+p_r^{n_r}$. Then $n$ can be written as a sum of two squares \textbf{iff} $n_i$ is even for every $p_i\equiv3\modulo 4$.
+\end{corollary}
+\begin{theorem}
+    Any integer solution of the equation $x^2-2y^2=1$ with positive integers $(x,y)$ is obtained from the first solution $(3,2)$ by taking a $k^{th}$ power. \[(3+2\sqrt{2})^k\text{ for some positive }k\] In general : $x_k+y_k=(x_1+y_1\sqrt{D})^k$.
+\end{theorem}
+\begin{definition}
+Shaped Numbers :
+\begin{itemize}
+    \item Triangular Numbers : $T_m=\frac{m(m+1)}{2}=1+2+3+...+m$;
+    \item Square Numbers : $S_n=n^2$;
+    \item Pentagonal Numbers : $P_n=\frac{3n^2-n}{2}$.
+    \end{itemize}
+\end{definition}
+\begin{theorem}
+    Let $\alpha$ be a positive irrational number. Then there are infinitely many pairs of positive integers $(x,y)$ s.t. \[|\frac{x}{y}-\alpha|<\frac{1}{y^2}.\]
+\end{theorem}
+\begin{theorem}
+    Any integer solution $(u,v)$ of the equation $x^2-2y^2=1$, with $u$ and $v$ positive, satisfies : \[u+v\sqrt{2}=(3+2\sqrt{2})^k\text{ for some positive integer }k.\]
+\end{theorem}
+\textbf{Square-Triangular Pell Equation} \[x^2-2y^2=1, \text{ first solution: }(3,2).\]
+\textbf{Pentagonal-Triangular Pell Equation} \[x^2-3y^2=-2\] \[x=6n-1, \text{ } y=2m-1. \text{ First solution : }(1,1)\]
+\end{document}
